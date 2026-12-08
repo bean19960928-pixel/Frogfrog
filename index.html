@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>去看小書包的猛男爸爸｜首爾6天5夜旅遊書</title>
+  <style>
+    :root {
+      --bg-dot: #efeae4;
+      --bg-base: #faf8f5;
+      --primary: #2d5a43;
+      --primary-light: #e6f2ec;
+      --accent: #e06d53;
+      --accent-soft: #fdf0ed;
+      --naver: #03c75a;
+      --naver-soft: #e6f9ee;
+      --text-main: #2b2b2b;
+      --text-sub: #7a7570;
+      --card-bg: #ffffff;
+      --border: #ece6df;
+      --shadow: 0 6px 20px rgba(45, 90, 67, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      color: var(--text-main);
+      padding-bottom: 105px;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px 18px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2d5a43, #3e7a5b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      box-shadow: 0 4px 12px rgba(45, 90, 67, 0.25);
+      flex-shrink: 0;
+      border: 2px solid #fff;
+    }
+
+    .header-info h1 {
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--text-main);
+    }
+
+    .header-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag-days {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .bamboo-deco {
+      margin-left: auto;
+      font-size: 20px;
+      opacity: 0.85;
+    }
+
+    .day-selector-wrap {
+      display: flex;
+      align-items: center;
+      padding: 4px 8px;
+      gap: 4px;
+    }
+
+    .nav-arrow {
+      width: 26px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 15px 2px 4px;
+      flex: 1;
+    }
+    .day-tabs::-webkit-scrollbar { display: none; }
+
+    .day-tab {
+      min-width: 68px;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(45, 90, 67, 0.25);
+    }
+
+    .day-tab.active::before {
+      content: "🐼";
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+    }
+
+    .day-tab .d-num { font-size: 10.5px; opacity: 0.85; }
+    .day-tab .d-date { font-size: 13.5px; font-weight: 800; margin: 2px 0; }
+    .day-tab .d-city { font-size: 10.5px; opacity: 0.9; }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 11px;
+      color: #a39e98;
+      margin: 4px 0 10px;
+    }
+
+    .container {
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 13px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .card.overview-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfaf7 100%);
+      border: 1.5px solid #e4ddd3;
+    }
+
+    .card.overview-card::after {
+      content: "🐾";
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 16px;
+      opacity: 0.35;
+    }
+
+    .overview-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-day {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .date-loc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .day-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mini-box {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .mini-box.weather-box {
+      background: #f2f8fc;
+      border-color: #d8e8f5;
+    }
+
+    .mini-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .mini-value {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: #e5dfd7;
+      border-radius: 4px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .outfit-bar {
+      background: #f6faf7;
+      border: 1px solid #d7e8dd;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #2c4a3a;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .kr-callout {
+      background: #fdf6f0;
+      border: 1px solid #f2d6c2;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #5c3a21;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .tag-type {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .tag-type.flight { background: #e8f1fb; color: #2b6cb0; }
+    .tag-type.panda { background: var(--accent-soft); color: var(--accent); }
+    .tag-type.food { background: #fef5e7; color: #b7791f; }
+    .tag-type.hotel { background: #f3e8ff; color: #6b46c1; }
+    .tag-type.shop { background: #fce7f3; color: #9d174d; }
+    .tag-type.spot { background: #e6fffa; color: #234e52; }
+
+    .event-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .event-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .event-desc {
+      font-size: 12.8px;
+      color: #555;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .event-note {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fff9f2;
+      border: 1px dashed #f0cfa8;
+      font-size: 12px;
+      color: #8a4b14;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #029e47;
+      background: var(--naver-soft);
+      border: 1px solid #bcefd0;
+      padding: 5px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .weather-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .weather-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .w-day { font-weight: 800; font-size: 13.5px; color: var(--primary); }
+    .w-sub { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+    .w-temp { font-weight: 800; font-size: 14px; color: var(--accent); text-align: right; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 6px;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+
+    .nav-item {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: 18px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .nav-item .icon { font-size: 18px; }
+    .nav-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-badge">🐼</div>
+    <div class="header-info">
+      <h1>去看小書包的猛男爸爸</h1>
+      <div class="header-meta">
+        <span>📅 12/10 - 12/15</span>
+        <span>・</span>
+        <span class="tag-days">6天5夜｜洪敬淳・陳亭汝</span>
+      </div>
+    </div>
+    <div class="bamboo-deco">🎋</div>
+  </header>
+
+  <div id="page-itinerary" class="tab-page active">
+    <div class="day-selector-wrap">
+      <button class="nav-arrow" onclick="changeDay(-1)">‹</button>
+      <div class="day-tabs" id="dayTabs"></div>
+      <button class="nav-arrow" onclick="changeDay(1)">›</button>
+    </div>
+    <div class="swipe-hint">← 左右滑動或點選日期切換 6 天行程 →</div>
+
+    <div class="container" id="dayContent"></div>
+  </div>
+
+  <div id="page-weather" class="tab-page container">
+    <div class="card overview-card">
+      <div class="event-header">
+        <span class="tag-type panda">❄️ 12月中旬首爾氣候參考</span>
+        <span class="event-time">12/10 - 12/15</span>
+      </div>
+      <div class="event-title">首爾市區 ＆ 龍仁愛寶樂園氣溫參考</div>
+      <div class="event-desc" style="margin-bottom:10px;">12 月中旬首爾氣溫偏低，白天約 2°C～5°C、清晨與夜間常降至 -5°C～-2°C，愛寶樂園山區體感通常比市區再低 2°C～3°C（出發前可依當週最新預報微調）。</div>
+
+      <div class="weather-row">
+        <div>
+          <div class="w-day">Day 1｜12/10 (四) 抵首爾</div>
+          <div class="w-sub">多雲時晴・深夜抵達氣溫偏低</div>
+        </div>
+        <div class="w-temp">-2°C ~ 5°C<br><span style="font-size:11px;color:#7a7570;">⛅ 乾冷有風</span></div>
+      </div>
+      <div class="weather-row">
+        <div>
+          <div class="w-day">Day 2｜12/11 (五) 愛寶樂園</div>
+          <div class="w-sub">晴時多雲・清晨 05:10 出發寒冷</div>
+        </div>
+        <div class="w-temp">-5°C ~ 3°C<br><span style="font-size:11px;color:#7a7570;">❄️ 戶外排隊注意</span></div>
+      </div>
+      <div class="weather-row">
+        <div>
+          <div class="w-day">Day 3｜12/12 (六) 延南洞・弘大</div>
+          <div class="w-sub">晴朗乾冷・室內外溫差大</div>
+        </div>
+        <div class="w-temp">-3°C ~ 4°C<br><span style="font-size:11px;color:#7a7570;">☀️ 適合洋蔥穿法</span></div>
+      </div>
+      <div class="weather-row">
+        <div>
+          <div class="w-day">Day 4｜12/13 (日) 汝矣島・明洞</div>
+          <div class="w-sub">多雲偶有零星飄雪</div>
+        </div>
+        <div class="w-temp">-4°C ~ 2°C<br><span style="font-size:11px;color:#7a7570;">🌨️ 晚間光化門風大</span></div>
+      </div>
+      <div class="weather-row">
+        <div>
+          <div class="w-day">Day 5｜12/14 (一) 聖水洞・馬場洞</div>
+          <div class="w-sub">晴冷乾燥・夜間微風</div>
+        </div>
+        <div class="w-temp">-3°C ~ 4°C<br><span style="font-size:11px;color:#7a7570;">🌤️ 街拍光線佳</span></div>
+      </div>
+      <div class="weather-row">
+        <div>
+          <div class="w-day">Day 6｜12/15 (二) 愛寶→返台</div>
+          <div class="w-sub">多雲轉晴・傍晚愛寶樂園偏冷</div>
+        </div>
+        <div class="w-temp">-2°C ~ 5°C<br><span style="font-size:11px;color:#7a7570;">⛅ 平安返台</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="event-header"><span class="tag-type">🧣 冬季洋蔥式穿搭指南</span></div>
+      <div class="event-title">室內暖氣強 × 室外低溫溫差對策</div>
+      <div class="event-desc">
+        • <strong>外層：</strong>防風長版羽絨衣或厚羊毛大衣（愛寶樂園建議直接穿羽絨衣）。
+        • <strong>中層：</strong>方便穿脫的針織毛衣或大學 T（百貨、地鐵與弘大聖水店內暖氣很強）。
+        • <strong>內層：</strong>發熱衣＋刷毛內搭褲／厚磅長褲。
+        • <strong>配件：</strong>毛帽、圍巾、觸控手套、厚羊毛襪、防滑好走運動鞋＋貼式／手握暖暖包。
+      </div>
+    </div>
+  </div>
+
+  <div id="page-notes" class="tab-page container">
+    <div class="card overview-card">
+      <div class="event-header"><span class="tag-type panda">📝 行程私房筆記總整理</span></div>
+      <div class="event-title">各日必看提醒（來自 Funliday 筆記）</div>
+      <div class="event-desc">
+        <strong>🐼 Day 2（12/11 愛寶樂園）：</strong>
+        • 離開愛寶樂園時，記得訂<strong>獵奇辣炒年糕（엽기떡볶이）</strong>！
+
+        <strong>🛍️ Day 3（12/12 延南洞＆弘大）：</strong>
+        • <strong>Ben's Cookies</strong>：在往後面走一點點，會看到<strong>扭蛋店</strong>。
+        • <strong>피치클로버 홍대점（Peach Clover 弘大店）</strong>：可試戴隱形眼鏡。
+        • <strong>안경진정성 홍대점（眼鏡 Jinjeongseong 弘大店）</strong>：有賣隱眼（可退稅 Tax Refund）。
+        • <strong>Revoir Custom Brush</strong>：刷子店。
+        • <strong>403-6 Seogyo-dong</strong>：奶奶油店。
+
+        <strong>🚌 Day 4（12/13 汝矣島＆明洞＆光化門）：</strong>
+        • <strong>ZARA Myeong-dong Noon Square</strong>：必吃<strong>旋風馬鈴薯</strong>。
+        • <strong>光化門</strong>：<strong>19:00 有最後一班遊覽車</strong>，注意時間！
+
+        <strong>🎀 Day 5（12/14 聖水洞＆馬場洞）：</strong>
+        • <strong>에고쇼룸 (ego showroom)</strong>：蒙奇奇（Monchhichi）。
+        • <strong>SIVRE SEOUL</strong>：蜂蜜餅乾。
+      </div>
+    </div>
+  </div>
+
+  <div id="page-hotel" class="tab-page container">
+    <div class="card overview-card">
+      <div class="event-header"><span class="tag-type hotel">🏨 全程住宿（連住 5 晚）</span><span class="event-time">12/10 - 12/15</span></div>
+      <div class="event-title">乙支路 CO-OP 商業公寓（을지로 코업레지던스）</div>
+      <div class="event-desc">
+        位於首爾中區乙支路一帶，鄰近東大門歷史文化公園站與乙支路4街站，往返仁川機場、愛寶樂園、延南洞弘大、汝矣島與聖水洞都相當方便。
+      </div>
+      <div class="link-row">
+        <a class="ext-link" href="https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C%20%EC%BD%94%EC%97%85%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4" target="_blank" rel="noopener">Naver Map：乙支路 CO-OP 商業公寓 ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="event-header"><span class="tag-type flight">✈️ 航班時間總覽</span></div>
+      <div class="event-title">桃園 T1 ↔ 仁川機場</div>
+      <div class="event-desc">
+        <strong>去程（12/10 週四）：</strong>
+        18:00 桃園機場第一航廈出發 → 23:30 抵達仁川國際機場（凌晨入住乙支路 CO-OP 商業公寓）。
+
+        <strong>回程（12/15 週二）：</strong>
+        20:55 仁川國際機場出發 → 23:35 抵達桃園機場第一航廈。
+      </div>
+      <div class="link-row">
+        <a class="ext-link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD" target="_blank" rel="noopener">Naver Map：仁川國際機場 ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="event-header"><span class="tag-type">🎒 行前檢查清單</span></div>
+      <div class="event-title">12月中旬首爾冬日必備</div>
+      <div class="event-desc">
+        ☑️ 護照（退稅與購票必帶）、電子機票與住宿憑證
+        ☑️ T-money / WOWPASS 交通卡、韓國網卡或漫遊
+        ☑️ 羽絨衣、發熱衣、毛帽圍巾手套、防滑保暖鞋與暖暖包
+        ☑️ 必裝 App：<strong>Naver Map</strong>、<strong>Everland</strong>、<strong>Papago</strong>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('itinerary', this)">
+      <span class="icon">📅</span><span>行程</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('weather', this)">
+      <span class="icon">❄️</span><span>天氣穿搭</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('notes', this)">
+      <span class="icon">📝</span><span>私房筆記</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('hotel', this)">
+      <span class="icon">🏨</span><span>住宿航班</span>
+    </button>
+  </nav>
+
+  <script>
+    const naverSearch = (keyword) => "https://map.naver.com/p/search/" + encodeURIComponent(keyword);
+
+    let currentDay = 0;
+    let currentFilter = "all";
+
+    const itineraryData = [
+      {
+        day: "Day 1",
+        date: "12/10",
+        weekday: "(四)",
+        city: "大園區→仁川→中區",
+        title: "啟程飛往首爾・深夜入住乙支路 CO-OP",
+        weather: "⛅ -2°C ~ 5°C 乾冷有風",
+        outfit: "羽絨外套＋發熱衣＋圍巾（深夜抵達仁川氣溫低，務必隨身帶保暖外套）",
+        pandaIndex: "25%",
+        pandaLabel: "出發奔向猛男爸爸！",
+        summaryNote: "深夜抵達仁川機場後前往中區「乙支路 CO-OP 商業公寓」辦理入住，早點休息準備隔天 05:10 衝愛寶樂園！",
+        events: [
+          {
+            type: "flight",
+            tag: "✈️ 出發",
+            time: "18:00 - 20:00",
+            title: "桃園機場第一航廈",
+            desc: "提前抵達桃園 T1 辦理報到、托運行李與出境手續（停留約 2 小時）。"
+          },
+          {
+            type: "flight",
+            tag: "🛬 抵達",
+            time: "23:30 - 00:30",
+            title: "仁川國際機場",
+            desc: "飛行 2 小時 30 分鐘抵達仁川機場，入境並領取行李（停留約 1 小時）。",
+            naver: "인천국제공항"
+          },
+          {
+            type: "hotel",
+            tag: "🏨 入住",
+            time: "01:33",
+            title: "乙支路 CO-OP 商業公寓",
+            desc: "車程約 1 小時 3 分抵達住宿地 Check-in 休息，養精蓄銳迎接隔天愛寶樂園！",
+            naver: "을지로 코업레지던스"
+          }
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "12/11",
+        weekday: "(五)",
+        city: "中區→處仁區",
+        title: "🐼 愛寶樂園一日遊・看小書包的猛男爸爸",
+        weather: "❄️ -5°C ~ 3°C 晴冷低溫",
+        outfit: "厚羽絨衣＋毛帽手套＋發熱衣褲＋防滑鞋＋暖暖包（山區體感更冷！）",
+        pandaIndex: "100%",
+        pandaLabel: "愛寶樂園 13 小時深度衝刺",
+        summaryNote: "今日重頭戲！05:10 出發前往愛寶樂園待滿 13 小時，離開前別忘了訂「獵奇辣炒年糕」，晚上再逛東大門 DDP！",
+        events: [
+          {
+            type: "hotel",
+            tag: "🌅 出發",
+            time: "05:10",
+            title: "乙支路 CO-OP 商業公寓出發",
+            desc: "清晨出發前往龍仁市處仁區（車程約 43 分鐘）。",
+            naver: "을지로 코업레지던스"
+          },
+          {
+            type: "panda",
+            tag: "🐼 必訪重頭戲",
+            time: "05:53 - 18:53",
+            title: "愛寶樂園（에버랜드）",
+            desc: "停留 13 小時！盡情看熊貓家族（小書包的猛男爸爸樂寶＆寶家族）與體驗園區設施。",
+            note: "離開愛寶樂園時，記得訂獵奇辣炒年糕！",
+            naver: "에버랜드"
+          },
+          {
+            type: "hotel",
+            tag: "🏠 回飯店",
+            time: "19:35 - 20:35",
+            title: "返回乙支路 CO-OP 商業公寓",
+            desc: "返回住宿放戰利品、稍作休息並享用外送辣炒年糕（停留 1 小時）。",
+            naver: "을지로 코업레지던스"
+          },
+          {
+            type: "spot",
+            tag: "🌙 夜間逛街",
+            time: "23:00 - 00:30",
+            title: "1층（東大門夜間批發/商場）",
+            desc: "步行前往附近逛街（停留 1 小時 30 分鐘）。",
+            naver: "동대문 1층"
+          },
+          {
+            type: "spot",
+            tag: "🏛️ 地標",
+            time: "00:42 - 01:42",
+            title: "東大門設計廣場 DDP",
+            desc: "夜遊 DDP 建築夜景散步（停留 1 小時），隨後步行 2 分鐘回乙支路 CO-OP 休息。",
+            naver: "동대문디자인플라자"
+          }
+        ]
+      },
+      {
+        day: "Day 3",
+        date: "12/12",
+        weekday: "(六)",
+        city: "中區→延南洞→麻浦區",
+        title: "延南洞＆弘大 26 個景點・美食美妝爆買日",
+        weather: "☀️ -3°C ~ 4°C 晴朗乾冷",
+        outfit: "好穿脫大衣或短版羽絨＋針織衫＋好走的鞋（店內暖氣強、步行多）",
+        pandaIndex: "75%",
+        pandaLabel: "延南洞甜點・弘大購物・薩摩耶咖啡",
+        summaryNote: "延南洞一路逛進弘大商圈！包含多間隱眼店、刷子店、香氛店、服飾飾品與薩摩耶咖啡廳，記得穿好走的鞋子。",
+        events: [
+          {
+            type: "food",
+            tag: "🍞 早餐",
+            time: "10:00 - 11:00",
+            title: "Jo&Dawson（延南洞法式吐司）",
+            desc: "從乙支路 CO-OP 出發前往延南洞人氣早午餐店（停留 1 小時）。",
+            naver: "조앤도슨"
+          },
+          {
+            type: "shop",
+            tag: "🧴 香氛",
+            time: "11:12 - 12:42",
+            title: "lissolle（延南洞香氛店）",
+            desc: "挑選質感香氛小物（停留 1 小時 30 分鐘）。",
+            naver: "리솔레 연남"
+          },
+          {
+            type: "food",
+            tag: "🥞 小吃",
+            time: "12:52 - 13:22",
+            title: "서울호떡 연남점（首爾糖餅 延南店）",
+            desc: "品嚐現煎熱呼呼的延南洞人氣糖餅（停留 30 分鐘）。",
+            naver: "서울호떡 연남점"
+          },
+          {
+            type: "food",
+            tag: "🍪 甜點",
+            time: "13:23 - 13:53",
+            title: "Ben's Cookies 1（延南店）",
+            desc: "必吃軟餅乾（停留 30 分鐘）。",
+            note: "在往後面走一點點，會看到扭蛋店！",
+            naver: "벤스쿠키 연남"
+          },
+          {
+            type: "shop",
+            tag: "🛌 居家服",
+            time: "14:03 - 15:03",
+            title: "juuneedu 延南店",
+            desc: "超可愛韓系睡衣與居家服專賣店（停留 1 小時）。",
+            naver: "쥬니쥬 연남"
+          },
+          {
+            type: "shop",
+            tag: "🏬 商場",
+            time: "14:45 - 16:45",
+            title: "AK PLAZA 弘大店",
+            desc: "弘大必逛複合式百貨商場（停留 2 小時）。",
+            naver: "AK플라자 홍대"
+          },
+          {
+            type: "shop",
+            tag: "💄 美妝",
+            time: "16:45 - 17:15",
+            title: "CHICOR AK HONGDAE",
+            desc: "韓國高端美妝選品店（停留 30 分鐘）。",
+            naver: "시코르 AK홍대"
+          },
+          {
+            type: "shop",
+            tag: "👠 鞋店",
+            time: "17:23 - 17:53",
+            title: "Chaakan Shoes 弘大店",
+            desc: "高 CP 值平價女鞋專賣店（停留 30 分鐘）。",
+            naver: "착한구두 홍대점"
+          },
+          {
+            type: "shop",
+            tag: "💍 飾品",
+            time: "17:53 - 18:23",
+            title: "am Joy（耳環專賣店）",
+            desc: "精緻韓系耳環飾品逛街（停留 30 分鐘）。",
+            naver: "am Joy 홍대"
+          },
+          {
+            type: "shop",
+            tag: "👗 服飾",
+            time: "18:25 - 18:55",
+            title: "Brand Market 弘大店",
+            desc: "平價潮流服飾挖寶（停留 30 分鐘）。",
+            naver: "브랜드마켓 홍대"
+          },
+          {
+            type: "shop",
+            tag: "👁️ 隱眼",
+            time: "18:56 - 19:26",
+            title: "피치클로버 홍대점（Peach Clover 弘大店）",
+            desc: "隱形眼鏡專賣店（停留 30 分鐘）。",
+            note: "可試戴隱形眼鏡！",
+            naver: "피치클로버 홍대점"
+          },
+          {
+            type: "shop",
+            tag: "🎨 文具/畫具",
+            time: "19:00 - 21:00",
+            title: "TOUCH FIVE 전용관",
+            desc: "設計畫具與特色選品逛街（停留 2 小時）。",
+            naver: "TOUCH FIVE 홍대"
+          },
+          {
+            type: "shop",
+            tag: "🛍️ 逛街",
+            time: "19:56 - 20:56",
+            title: "Super Fruit 弘大",
+            desc: "弘大潮流選物店（停留 1 小時）。",
+            naver: "슈퍼프루트 홍대"
+          },
+          {
+            type: "shop",
+            tag: "🖌️ 美妝工具",
+            time: "20:56 - 21:56",
+            title: "Revoir Custom Brush",
+            desc: "客製化化妝刷具專門店（停留 1 小時）。",
+            note: "筆記：刷子店",
+            naver: "르부아 브러쉬 홍대"
+          },
+          {
+            type: "shop",
+            tag: "👗 服飾",
+            time: "21:57 - 22:57",
+            title: "LOOFON 弘大店 & clo studio 弘大店",
+            desc: "連續逛兩間弘大人氣服飾店（LOOFON 1 小時＋clo studio 25 分鐘）。",
+            naver: "루폰 홍대"
+          },
+          {
+            type: "shop",
+            tag: "🛍️ 飾品雜貨",
+            time: "22:58 - 00:28",
+            title: "miromiro 弘大店 & nyu nyu house",
+            desc: "飾品配件大採買（miromiro 25 分鐘＋nyu nyu house 1 小時）。",
+            naver: "뉴뉴하우스 홍대"
+          },
+          {
+            type: "shop",
+            tag: "✨ 逛街",
+            time: "00:29 - 02:04",
+            title: "Understar & Haus Aver",
+            desc: "弘大商圈夜逛（Understar 30 分鐘＋Haus Aver 1 小時）。",
+            naver: "하우스에이버 홍대"
+          },
+          {
+            type: "spot",
+            tag: "🎸 商圈",
+            time: "02:34 - 03:34",
+            title: "弘大商圈漫步",
+            desc: "感受弘大街頭氛圍（停留 1 小時）。",
+            naver: "홍대거리"
+          },
+          {
+            type: "shop",
+            tag: "👓 眼鏡/隱眼",
+            time: "03:44 - 04:44",
+            title: "안경진정성 홍대점（眼鏡 Jinjeongseong 弘大店）",
+            desc: "高評價眼鏡與隱眼專賣店，提供 Tax Refund 退稅（停留 1 小時）。",
+            note: "筆記：有賣隱眼",
+            naver: "안경진정성 홍대점"
+          },
+          {
+            type: "panda",
+            tag: "🐶 療癒動物",
+            time: "04:45 - 05:45",
+            title: "Samoyed Cafe Winters Village",
+            desc: "與超蓬鬆可愛的薩摩耶犬互動（停留 1 小時，實際營業時間依店家公告為準）。",
+            naver: "겨울이머무는집 홍대"
+          },
+          {
+            type: "food",
+            tag: "🧈 美食",
+            time: "21:06 - 22:06",
+            title: "403-6 Seogyo-dong（西橋洞）",
+            desc: "位於麻浦區西橋洞 403-6 號的特色店家（停留 1 小時），隨後返回乙支路 CO-OP 商業公寓。",
+            note: "筆記：奶奶油店",
+            naver: "서교동 403-6"
+          }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "12/13",
+        weekday: "(日)",
+        city: "中區→永登浦→鍾路",
+        title: "現代百貨 The Hyundai・神仙雪濃湯・明洞・光化門",
+        weather: "🌨️ -4°C ~ 2°C 多雲偶飄雪",
+        outfit: "防風保暖大衣＋圍巾＋折疊傘（光化門廣場空曠風大，注意保暖）",
+        pandaIndex: "65%",
+        pandaLabel: "汝矣島現代百貨・明洞逛街・光化門",
+        summaryNote: "上午衝汝矣島 The Hyundai 首爾與樂天超市，下午回明洞喝神仙雪濃湯、吃旋風馬鈴薯，晚上逛光化門（留意 19:00 末班遊覽車）！",
+        events: [
+          {
+            type: "shop",
+            tag: "🏬 必訪百貨",
+            time: "11:10 - 12:10",
+            title: "The Hyundai 首爾（더현대 서울）",
+            desc: "汝矣島超人氣森林系旗艦百貨逛街（停留 1 小時）。",
+            naver: "더현대 서울"
+          },
+          {
+            type: "shop",
+            tag: "🛒 超市採買",
+            time: "12:17 - 12:47",
+            title: "樂天超市（롯데마트）",
+            desc: "採買韓國零食、海苔與伴手禮（停留 30 分鐘）。",
+            naver: "롯데마트 여의도"
+          },
+          {
+            type: "food",
+            tag: "🍰 下午茶",
+            time: "12:47 - 13:47",
+            title: "DORE DORE（彩虹千層蛋糕）",
+            desc: "享用繽紛美味的招牌彩虹蛋糕與咖啡（停留 1 小時），之後先回乙支路 CO-OP 放戰利品。",
+            naver: "도레도레"
+          },
+          {
+            type: "food",
+            tag: "🍲 美食",
+            time: "14:57 - 15:57",
+            title: "神仙雪濃湯（신선설농탕 명동점）",
+            desc: "品嚐濃郁暖胃的招牌牛骨雪濃湯與泡菜（停留 1 小時）。",
+            naver: "신선설농탕 명동점"
+          },
+          {
+            type: "shop",
+            tag: "🛍️ 明洞逛街",
+            time: "16:00 - 17:00",
+            title: "ZARA Myeong-dong Noon Square Flagship Store",
+            desc: "明洞 Noon Square 旗艦店與周邊商圈逛街（停留 1 小時）。",
+            note: "筆記：必吃旋風馬鈴薯！",
+            naver: "눈스퀘어 명동"
+          },
+          {
+            type: "spot",
+            tag: "🏯 景點",
+            time: "17:04 - 17:44",
+            title: "光化門（광화문）",
+            desc: "造訪首爾經典歷史地標光化門（停留 40 分鐘），之後返回乙支路 CO-OP 商業公寓休息。",
+            note: "重要提醒：19:00 有最後一班遊覽車！",
+            naver: "광화문"
+          }
+        ]
+      },
+      {
+        day: "Day 5",
+        date: "12/14",
+        weekday: "(一)",
+        city: "中區→城東區→馬場洞",
+        title: "聖水洞 18 個潮牌美妝店全制霸・馬場洞韓牛村",
+        weather: "🌤️ -3°C ~ 4°C 晴冷乾燥",
+        outfit: "時髦保暖大衣＋發熱衣＋暖暖包（聖水洞街拍超好拍，夜間去馬場洞注意防風）",
+        pandaIndex: "80%",
+        pandaLabel: "聖水洞旗艦店巡禮・馬場洞韓牛大餐",
+        summaryNote: "整天沉浸在最潮的聖水洞！從早餐年糕、Jojo 刀切麵、各大美妝/潮牌旗艦店一路逛到 Miffy 與 STAND OIL，宵夜直衝馬場洞吃韓牛！",
+        events: [
+          {
+            type: "food",
+            tag: "🍡 傳統點心",
+            time: "08:30 - 09:30",
+            title: "오복떡집（五福年糕店）",
+            desc: "品嚐道地韓式手作年糕點心（停留 1 小時）。",
+            naver: "오복떡집"
+          },
+          {
+            type: "food",
+            tag: "🍜 必訪美食",
+            time: "09:32 - 10:32",
+            title: "Jojo 刀切麵 聖水店（조조칼국수 성수점）",
+            desc: "超人氣蛤蜊刀切麵與海鮮煎餅（停留 1 小時）。",
+            naver: "조조칼국수 성수점"
+          },
+          {
+            type: "shop",
+            tag: "👕 潮牌",
+            time: "10:34 - 11:34",
+            title: "SATUR 首爾林（세터 서울숲）",
+            desc: "韓國熱門休閒設計師品牌旗艦店（停留 1 小時）。",
+            naver: "세터 서울숲"
+          },
+          {
+            type: "food",
+            tag: "🥧 甜點",
+            time: "11:34 - 12:34",
+            title: "MEITAWANG 蛋塔店",
+            desc: "品嚐香酥現烤蛋塔（停留 1 小時）。",
+            naver: "성수 에그타르트"
+          },
+          {
+            type: "shop",
+            tag: "💄 美妝旗艦",
+            time: "12:34 - 13:34",
+            title: "AMUSE 聖水旗艦店（어뮤즈 성수）",
+            desc: "打卡粉嫩可愛的 AMUSE 聖水旗艦店（停留 1 小時）。",
+            naver: "어뮤즈 성수"
+          },
+          {
+            type: "food",
+            tag: "🍪 伴手禮",
+            time: "13:35 - 14:35",
+            title: "MilkyShop 聖水店（밀키샵 성수점）",
+            desc: "超人氣奶油夾心餅乾伴手禮名店（停留 1 小時）。",
+            naver: "밀키샵 성수점"
+          },
+          {
+            type: "shop",
+            tag: "🧸 選物",
+            time: "14:35 - 15:35",
+            title: "에고쇼룸 (ego showroom)",
+            desc: "聖水洞特色選品展示間（停留 1 小時）。",
+            note: "筆記：蒙奇奇（Monchhichi）！",
+            naver: "에고쇼룸 성수"
+          },
+          {
+            type: "shop",
+            tag: "💄 美妝旗艦",
+            time: "15:35 - 16:35",
+            title: "dasique 聖水旗艦店（데이지크 성수）",
+            desc: "夢幻眼影與彩妝聖水旗艦店（停留 1 小時）。",
+            naver: "데이지크 성수"
+          },
+          {
+            type: "shop",
+            tag: "👟 運動潮牌",
+            time: "16:36 - 17:36",
+            title: "adidas 聖水（아디다스 성수）",
+            desc: "逛聖水洞限定款運動服飾鞋款（停留 1 小時）。",
+            naver: "아디다스 성수"
+          },
+          {
+            type: "food",
+            tag: "🍓 甜點",
+            time: "17:36 - 18:36",
+            title: "韓貞仙（한정선 성수）",
+            desc: "聖水洞超人氣水果大福名店（停留 1 小時）。",
+            naver: "한정선 성수"
+          },
+          {
+            type: "food",
+            tag: "🍯 點心",
+            time: "18:37 - 19:37",
+            title: "SIVRE SEOUL",
+            desc: "聖水洞質感烘焙甜點店（停留 1 小時）。",
+            note: "筆記：蜂蜜餅乾",
+            naver: "SIVRE SEOUL"
+          },
+          {
+            type: "shop",
+            tag: "💄 美妝旗艦",
+            time: "19:37 - 20:37",
+            title: "fwee 聖水（퓌 아지트 성수）",
+            desc: "必逛布丁唇頰膏 fwee 聖水基地（停留 1 小時）。",
+            naver: "퓌 아지트 성수"
+          },
+          {
+            type: "shop",
+            tag: "💄 彩妝",
+            time: "20:39 - 21:39",
+            title: "Jungsaemmool 101（鄭瑄茉美妝）",
+            desc: "韓國大師級彩妝品牌旗艦空間（停留 1 小時）。",
+            naver: "정샘물 성수"
+          },
+          {
+            type: "shop",
+            tag: "🐰 可愛周邊",
+            time: "21:39 - 22:39",
+            title: "Miffy Store 首爾（미피 스토어 서울）",
+            desc: "超萌米飛兔周邊商品專賣店（停留 1 小時）。",
+            naver: "미피 스토어 서울"
+          },
+          {
+            type: "shop",
+            tag: "👜 包包旗艦",
+            time: "22:40 - 23:40",
+            title: "STAND OIL 聖水旗艦店（스탠드오일 성수）",
+            desc: "韓國女生最愛的平價質感包包旗艦店（停留 1 小時）。",
+            naver: "스탠드오일 성수"
+          },
+          {
+            type: "food",
+            tag: "🥩 韓牛大餐",
+            time: "23:46 - 00:46",
+            title: "馬場洞韓牛村（마장동 한우촌）",
+            desc: "前往馬場洞大啖頂級韓國烤韓牛（停留 1 小時），隨後返回乙支路 CO-OP 商業公寓整理行李。",
+            naver: "마장동 한우촌"
+          }
+        ]
+      },
+      {
+        day: "Day 6",
+        date: "12/15",
+        weekday: "(二)",
+        city: "中區→愛寶樂園→仁川",
+        title: "最後衝刺愛寶樂園・晚班機滿載回憶返台",
+        weather: "⛅ -2°C ~ 5°C 多雲轉晴",
+        outfit: "輕便保暖洋蔥穿搭（方便晚間到仁川機場安檢穿脫外套）",
+        pandaIndex: "95%",
+        pandaLabel: "回程前再看一眼猛男爸爸！",
+        summaryNote: "回程前把握最後時間再去一趟愛寶樂園跟熊貓家族說再見，接著直奔仁川機場搭 20:55 班機返回桃園！",
+        events: [
+          {
+            type: "hotel",
+            tag: "🧳 退房出發",
+            time: "16:46",
+            title: "乙支路 CO-OP 商業公寓退房出發",
+            desc: "帶著行李從住宿出發前往處仁區（車程約 43 分鐘）。",
+            naver: "을지로 코업레지던스"
+          },
+          {
+            type: "panda",
+            tag: "🐼 最後奔現",
+            time: "18:30 - 19:30",
+            title: "愛寶樂園（에버랜드）",
+            desc: "停留 1 小時！把握返台前最後機會看看熊貓家族與購買周邊。",
+            naver: "에버랜드"
+          },
+          {
+            type: "flight",
+            tag: "✈️ 返台登機",
+            time: "20:55 - 22:55",
+            title: "仁川國際機場出發",
+            desc: "車程約 1 小時 24 分抵達仁川機場辦理登機、托運與退稅（停留 2 小時）。",
+            naver: "인천국제공항"
+          },
+          {
+            type: "flight",
+            tag: "🏠 平安抵台",
+            time: "23:35",
+            title: "抵達桃園機場第一航廈",
+            desc: "結束充實滿滿的 6 天 5 夜首爾熊貓與購物美食之旅！"
+          }
+        ]
+      }
+    ];
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("dayTabs");
+      tabsEl.innerHTML = itineraryData.map((d, idx) =>
+        '<div class="day-tab ' + (idx === currentDay ? 'active' : '') + '" onclick="selectDay(' + idx + ')">' +
+          '<div class="d-num">' + d.day + '</div>' +
+          '<div class="d-date">' + d.date + '</div>' +
+          '<div class="d-city">' + d.city.split('→').pop() + '</div>' +
+        '</div>'
+      ).join("");
+    }
+
+    function renderContent() {
+      const d = itineraryData[currentDay];
+      const contentEl = document.getElementById("dayContent");
+      const progressNum = parseInt(d.pandaIndex, 10);
+
+      const filteredEvents = d.events.filter(ev => {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "note") return Boolean(ev.note);
+        return ev.type === currentFilter;
+      });
+
+      const eventsHtml = filteredEvents.length
+        ? filteredEvents.map(ev =>
+          '<div class="card">' +
+            '<div class="event-header">' +
+              '<span class="tag-type ' + ev.type + '">' + ev.tag + '</span>' +
+              '<span class="event-time">' + ev.time + '</span>' +
+            '</div>' +
+            '<div class="event-title">' + ev.title + '</div>' +
+            '<div class="event-desc">' + ev.desc + '</div>' +
+            (ev.note ? '<div class="event-note">📌 ' + ev.note + '</div>' : '') +
+            (ev.naver ? '<div class="link-row"><a class="ext-link" href="' + naverSearch(ev.naver) + '" target="_blank" rel="noopener">Naver Map：' + ev.naver + ' ↗</a></div>' : '') +
+          '</div>'
+        ).join("")
+        : '<div class="card"><div class="event-desc" style="text-align:center;">這一天沒有符合此分類的項目喔，點「全部」查看完整行程！</div></div>';
+
+      contentEl.innerHTML =
+        '<div class="card overview-card">' +
+          '<div class="overview-top">' +
+            '<span class="badge-day">' + d.day + '</span>' +
+            '<span class="date-loc">' + d.date + ' ' + d.weekday + ' 📍 ' + d.city + '</span>' +
+          '</div>' +
+          '<div class="day-title">' + d.title + '</div>' +
+          '<div class="info-grid">' +
+            '<div class="mini-box weather-box">' +
+              '<div class="mini-label"><span>🌦️ 今日天氣</span></div>' +
+              '<div class="mini-value">' + d.weather + '</div>' +
+            '</div>' +
+            '<div class="mini-box">' +
+              '<div class="mini-label"><span>🐼 熊貓指數</span><span>' + d.pandaIndex + '</span></div>' +
+              '<div class="mini-value">' + d.pandaLabel + '</div>' +
+              '<div class="progress-bar"><div class="progress-fill" style="width:' + progressNum + '%"></div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="outfit-bar">🧥 <strong>穿搭建議：</strong>' + d.outfit + '</div>' +
+          '<div class="kr-callout">💡 ' + d.summaryNote + '</div>' +
+        '</div>' +
+        '<div class="filter-bar">' +
+          '<button class="filter-chip ' + (currentFilter === 'all' ? 'active' : '') + '" onclick="setFilter(\'all\')">全部 (' + d.events.length + ')</button>' +
+          '<button class="filter-chip ' + (currentFilter === 'note' ? 'active' : '') + '" onclick="setFilter(\'note\')">📌 有筆記</button>' +
+          '<button class="filter-chip ' + (currentFilter === 'food' ? 'active' : '') + '" onclick="setFilter(\'food\')">🍴 美食</button>' +
+          '<button class="filter-chip ' + (currentFilter === 'shop' ? 'active' : '') + '" onclick="setFilter(\'shop\')">🛍️ 逛街</button>' +
+          '<button class="filter-chip ' + (currentFilter === 'panda' ? 'active' : '') + '" onclick="setFilter(\'panda\')">🐼 熊貓/動物</button>' +
+        '</div>' +
+        eventsHtml;
+    }
+
+    function setFilter(type) {
+      currentFilter = type;
+      renderContent();
+    }
+
+    function selectDay(idx) {
+      currentDay = idx;
+      currentFilter = "all";
+      renderTabs();
+      renderContent();
+      const activeTab = document.querySelectorAll('.day-tab')[idx];
+      if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function changeDay(step) {
+      const next = currentDay + step;
+      if (next >= 0 && next < itineraryData.length) {
+        selectDay(next);
+      }
+    }
+
+    function switchTab(pageName, btnEl) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageName).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
